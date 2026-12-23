@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Clinic Appointment Management System - Mockup</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f2f4f7; margin: 0; padding: 20px; color: #222; }
+  .nav { margin-bottom: 20px; text-align: center; }
+  .nav button { padding: 8px 14px; margin: 0 4px; border: 1px solid #999; background: #fff; cursor: pointer; border-radius: 4px; font-weight: bold; }
+  .nav button.active { background: #1e3a5f; color: #fff; border-color: #1e3a5f; }
+  .screen { display: none; max-width: 850px; margin: 0 auto; background: #fff; border: 1px solid #ccc; border-radius: 6px; padding: 24px; }
+  .screen.active { display: block; }
+  .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #1e3a5f; padding-bottom: 10px; margin-bottom: 18px; }
+  .header h2 { margin: 0; font-size: 18px; color: #1e3a5f; }
+  .tabs { margin-bottom: 18px; }
+  .tabs span { display: inline-block; padding: 6px 12px; margin-right: 6px; border: 1px solid #ccc; background: #eef2f6; border-radius: 4px; font-size: 13px; }
+  .box { border: 1px solid #ddd; padding: 14px; border-radius: 4px; margin-bottom: 18px; background: #fafbfc; }
+  label { display: block; font-size: 13px; font-weight: bold; margin: 10px 0 4px; }
+  input, select, textarea { width: 100%; padding: 7px; border: 1px solid #bbb; border-radius: 4px; box-sizing: border-box; font-size: 13px; }
+  .btn { padding: 7px 14px; background: #1e3a5f; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-size: 13px; margin-top: 10px; }
+  .btn-sm { padding: 4px 10px; font-size: 12px; margin: 0; }
+  .btn-outline { background: #fff; color: #1e3a5f; border: 1px solid #1e3a5f; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+  th { background: #eef2f6; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+  .stat-card { border: 1px solid #ccc; padding: 12px; text-align: center; background: #eef2f6; border-radius: 4px; }
+  .stat-card h3 { margin: 0; font-size: 20px; color: #1e3a5f; }
+  .stat-card p { margin: 4px 0 0; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <button class="active" onclick="show('s1', this)">1. Login</button>
+  <button onclick="show('s2', this)">2. Patient Portal</button>
+  <button onclick="show('s3', this)">3. Doctor Dashboard</button>
+  <button onclick="show('s4', this)">4. Staff Panel</button>
+</div>
+
+<!-- 1. LOGIN PAGE -->
+<div id="s1" class="screen active" style="max-width: 400px;">
+  <div class="header" style="justify-content:center;">
+    <h2>Clinic Appointment System</h2>
+  </div>
+  <p style="font-size:13px; text-align:center; color:#555;">Login and Authentication</p>
+  <label>Username</label>
+  <input type="text" value="siti.aminah">
+  <label>Password</label>
+  <input type="password" value="********">
+  <button class="btn" style="width:100%;">Login</button>
+  <p style="font-size:11px; color:#666; text-align:center; margin-top:12px;">
+    Role: Patient / Doctor / Staff
+  </p>
+</div>
+
+<!-- 2. PATIENT PORTAL (SITI AMINAH - P1200) -->
+<div id="s2" class="screen">
+  <div class="header">
+    <h2>Patient Portal</h2>
+    <span style="font-size:13px;">Siti Aminah (P1200) | Logout</span>
+  </div>
+  <div class="tabs">
+    <span>Profile Management</span>
+    <span style="background:#1e3a5f; color:#fff;">Book Appointment</span>
+    <span>My Appointments</span>
+  </div>
+
+  <div class="box">
+    <strong style="font-size:14px;">Book Appointment</strong>
+    <div class="grid-2">
+      <div>
+        <label>Select Doctor</label>
+        <select><option>D0111 - Dr. Lim (General Physician)</option></select>
+      </div>
+      <div>
+        <label>Available Consultation Slot</label>
+        <select><option>SL05 | 2026-12-23 | 10:00:00 - 10:30:00</option></select>
+      </div>
+    </div>
+    <label>Reason for Visit</label>
+    <textarea rows="2" placeholder="Enter reason for visit..."></textarea>
+    <button class="btn">Submit Booking</button>
+  </div>
+
+  <strong style="font-size:14px;">My Appointments (Appointment History)</strong>
+  <table>
+    <tr>
+      <th>Appt ID</th><th>Slot ID</th><th>Date</th><th>Time</th><th>Doctor</th><th>Reason for Visit</th><th>Status</th>
+    </tr>
+    <tr>
+      <td>A1002</td><td>SL04</td><td>2026-12-23</td><td>09:00 - 09:30</td><td>Dr. Lim</td><td>Stomachache</td><td>confirmed</td>
+    </tr>
+    <tr>
+      <td>A1001</td><td>SL03</td><td>2026-12-22</td><td>09:30 - 10:00</td><td>Dr. Lim</td><td>Follow-up</td><td>pending</td>
+    </tr>
+  </table>
+</div>
+
+<!-- 3. DOCTOR DASHBOARD (DR. LIM - D0111) -->
+<div id="s3" class="screen">
+  <div class="header">
+    <h2>Doctor Dashboard - Consultation Schedule</h2>
+    <span style="font-size:13px;">Dr. Lim (D0111) | Logout</span>
+  </div>
+  <div style="width:200px; margin-bottom:14px;">
+    <label style="margin-top:0;">Select Date</label>
+    <input type="date" value="2026-12-22">
+  </div>
+  <table>
+    <tr>
+      <th>Appt ID</th><th>Time Slot</th><th>Patient Name</th><th>Reason for Visit</th><th>Status</th><th>Action</th>
+    </tr>
+    <tr>
+      <td>A1001</td><td>09:00 - 09:30</td><td>Ali Bin Abu</td><td>Fever</td><td>confirmed</td>
+      <td><button class="btn btn-sm">Mark Completed</button></td>
+    </tr>
+    <tr>
+      <td>A1001</td><td>09:30 - 10:00</td><td>Siti Aminah</td><td>Follow-up</td><td>pending</td>
+      <td><button class="btn btn-sm btn-outline" disabled>Pending</button></td>
+    </tr>
+    <tr>
+      <td>A1001</td><td>10:00 - 11:30</td><td>Ali Bin Abu</td><td>X-ray</td><td>confirmed</td>
+      <td><button class="btn btn-sm">Mark Completed</button></td>
+    </tr>
+  </table>
+</div>
+
+<!-- 4. ADMINISTRATIVE STAFF PANEL (SARA - S1478) -->
+<div id="s4" class="screen">
+  <div class="header">
+    <h2>Administrative Staff Panel</h2>
+    <span style="font-size:13px;">Sara (S1478) | Logout</span>
+  </div>
+  <div class="tabs">
+    <span>Patients</span>
+    <span>Doctors &amp; Schedules</span>
+    <span style="background:#1e3a5f; color:#fff;">Appointments</span>
+    <span>Reports</span>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card"><h3>3</h3><p>Total Registered Patients</p></div>
+    <div class="stat-card"><h3>2</h3><p>Pending Appointments</p></div>
+    <div class="stat-card"><h3>3</h3><p>Confirmed Appointments</p></div>
+  </div>
+
+  <div class="box">
+    <strong style="font-size:14px;">Manage Appointments</strong>
+    <table>
+      <tr>
+        <th>Appt ID</th><th>Slot ID</th><th>Patient</th><th>Doctor</th><th>Reason</th><th>Status</th><th>Action</th>
+      </tr>
+      <tr>
+        <td>A1001</td><td>SL01</td><td>Ali Bin Abu</td><td>Dr. Lim</td><td>Fever</td><td>confirmed</td>
+        <td><button class="btn btn-sm btn-outline">Cancel</button></td>
+      </tr>
+      <tr>
+        <td>A1001</td><td>SL02</td><td>Ali Bin Abu</td><td>Dr. Lim</td><td>X-ray</td><td>confirmed</td>
+        <td><button class="btn btn-sm btn-outline">Cancel</button></td>
+      </tr>
+      <tr>
+        <td>A1001</td><td>SL03</td><td>Siti Aminah</td><td>Dr. Lim</td><td>Follow-up</td><td>pending</td>
+        <td><button class="btn btn-sm">Confirm</button> <button class="btn btn-sm btn-outline">Cancel</button></td>
+      </tr>
+      <tr>
+        <td>A1002</td><td>SL04</td><td>Siti Aminah</td><td>Dr. Lim</td><td>Stomachache</td><td>confirmed</td>
+        <td><button class="btn btn-sm btn-outline">Cancel</button></td>
+      </tr>
+      <tr>
+        <td>A1003</td><td>SL05</td><td>Ahmad Razi</td><td>Dr. Lim</td><td>Health Checkup</td><td>pending</td>
+        <td><button class="btn btn-sm">Confirm</button> <button class="btn btn-sm btn-outline">Cancel</button></td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
